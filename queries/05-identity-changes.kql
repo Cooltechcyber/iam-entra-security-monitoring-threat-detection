@@ -1,0 +1,5 @@
+AuditLogs
+| where TimeGenerated > ago(24h)
+| where Category in ("UserManagement", "GroupManagement", "RoleManagement")
+| project TimeGenerated, OperationName, Result, Category
+| order by TimeGenerated desc
