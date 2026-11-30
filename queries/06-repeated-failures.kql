@@ -1,0 +1,8 @@
+SigninLogs
+| where TimeGenerated > ago(24h)
+| where ResultType != "0"
+| summarize FailedAttempts = count(),
+            FirstAttempt = min(TimeGenerated),
+            LastAttempt = max(TimeGenerated) by UserPrincipalName
+| where FailedAttempts >= 5
+| order by FailedAttempts desc
