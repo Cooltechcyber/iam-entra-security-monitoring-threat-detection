@@ -1,0 +1,4 @@
+SigninLogs
+| where TimeGenerated > ago(24h)
+| summarize TotalSignIns = count() by ResultType
+| order by TotalSignIns desc
